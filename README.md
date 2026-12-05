@@ -1,5 +1,7 @@
 # MicroService Demo
 
+[![CI](https://github.com/FFA101-code/microservices-yarp-blazor/actions/workflows/ci.yml/badge.svg)](https://github.com/FFA101-code/microservices-yarp-blazor/actions/workflows/ci.yml)
+
 A deliberately small microservice setup in .NET 10: two independent APIs, one gateway, one Blazor front end.
 
 ## Architecture

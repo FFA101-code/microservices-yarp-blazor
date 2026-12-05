@@ -1,0 +1,82 @@
+@page "/customers"
+@rendermode InteractiveServer
+@using BlazorUI.Services
+@inject ApiClient Api
+
+<PageTitle>Customers</PageTitle>
+
+<h1>Customers</h1>
+<p class="text-muted">Served by <code>CustomerService</code> via the gateway.</p>
+
+<div class="row g-2 align-items-end mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" @bind="draft.Name" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" @bind="draft.Email" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">City</label>
+        <input class="form-control" @bind="draft.City" />
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary" @onclick="Add" disabled="@string.IsNullOrWhiteSpace(draft.Name)">
+            Add customer
+        </button>
+    </div>
+</div>
+
+@if (customers is null)
+{
+    <p><em>Loading…</em></p>
+}
+else if (customers.Count == 0)
+{
+    <p><em>No customers yet.</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Id</th><th>Name</th><th>Email</th><th>City</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var c in customers)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.Name</td>
+                    <td>@c.Email</td>
+                    <td>@c.City</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => Delete(c.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Customer>? customers;
+    private Customer draft = new();
+
+    protected override Task OnInitializedAsync() => Load();
+
+    private async Task Load() => customers = await Api.GetCustomersAsync();
+
+    private async Task Add()
+    {
+        await Api.AddCustomerAsync(draft);
+        draft = new();
+        await Load();
+    }
+
+    private async Task Delete(int id)
+    {
+        await Api.DeleteCustomerAsync(id);
+        await Load();
+    }
+}

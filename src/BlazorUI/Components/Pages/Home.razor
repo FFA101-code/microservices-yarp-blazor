@@ -1,0 +1,25 @@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>MicroService Demo</h1>
+
+<p>A minimal microservice setup: two independent APIs, one gateway, one Blazor front end.</p>
+
+<pre class="bg-light p-3 rounded"><code>Blazor UI  :5200
+     |
+     v
+API Gateway  :5000   (YARP - routes by URL path)
+     |
+     +-- /api/customers/*  --> CustomerService  :5101  (customers.db)
+     +-- /api/products/*   --> ProductService   :5102  (products.db)</code></pre>
+
+<p>
+    Each service owns its own SQLite database and knows nothing about the other.
+    The UI only ever talks to the gateway.
+</p>
+
+<p>
+    <a class="btn btn-primary" href="customers">Customers</a>
+    <a class="btn btn-primary" href="products">Products</a>
+</p>

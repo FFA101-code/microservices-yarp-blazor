@@ -1,0 +1,87 @@
+@page "/products"
+@rendermode InteractiveServer
+@using BlazorUI.Services
+@inject ApiClient Api
+
+<PageTitle>Products</PageTitle>
+
+<h1>Products</h1>
+<p class="text-muted">Served by <code>ProductService</code> via the gateway.</p>
+
+<div class="row g-2 align-items-end mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" @bind="draft.Name" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Category</label>
+        <input class="form-control" @bind="draft.Category" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Price</label>
+        <input type="number" step="0.01" class="form-control" @bind="draft.Price" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Stock</label>
+        <input type="number" class="form-control" @bind="draft.Stock" />
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary" @onclick="Add" disabled="@string.IsNullOrWhiteSpace(draft.Name)">
+            Add product
+        </button>
+    </div>
+</div>
+
+@if (products is null)
+{
+    <p><em>Loading…</em></p>
+}
+else if (products.Count == 0)
+{
+    <p><em>No products yet.</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Id</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in products)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Name</td>
+                    <td>@p.Category</td>
+                    <td>@p.Price.ToString("C")</td>
+                    <td>@p.Stock</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => Delete(p.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Product>? products;
+    private Product draft = new();
+
+    protected override Task OnInitializedAsync() => Load();
+
+    private async Task Load() => products = await Api.GetProductsAsync();
+
+    private async Task Add()
+    {
+        await Api.AddProductAsync(draft);
+        draft = new();
+        await Load();
+    }
+
+    private async Task Delete(int id)
+    {
+        await Api.DeleteProductAsync(id);
+        await Load();
+    }
+}

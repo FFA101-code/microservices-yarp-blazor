@@ -86,6 +86,19 @@ Quick check:
 curl http://localhost:5000/api/products
 ```
 
+## Tests
+
+```powershell
+dotnet test
+```
+
+17 xUnit tests start `CustomerService` and `ProductService` in memory with
+`WebApplicationFactory` and call their real endpoints over HTTP: list, get, create,
+update, delete, the 404 cases, and that prices keep their decimals. Each test gets its own
+in-memory SQLite database, so the tests never touch `customers.db` or `products.db`.
+
+The gateway and the Blazor UI are built by CI but have no tests yet.
+
 ## Where things are configured
 
 - **Gateway routes** - `src/ApiGateway/appsettings.json`, the `ReverseProxy` section.
@@ -99,3 +112,7 @@ curl http://localhost:5000/api/products
   before this goes anywhere real.
 - No authentication. The gateway is the natural place to add it, so that neither
   service has to.
+
+## Licence
+
+[MIT](LICENSE)

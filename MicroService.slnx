@@ -5,4 +5,7 @@
     <Project Path="src/CustomerService/CustomerService.csproj" />
     <Project Path="src/ProductService/ProductService.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MicroService.Tests/MicroService.Tests.csproj" />
+  </Folder>
 </Solution>

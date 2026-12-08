@@ -4,6 +4,8 @@
 
 A deliberately small microservice setup in .NET 10: two independent APIs, one gateway, one Blazor front end.
 
+![The Products page of the Blazor UI, with data served by ProductService through the gateway](docs/products.png)
+
 ## Architecture
 
 ```
